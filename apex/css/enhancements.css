@@ -1,0 +1,86 @@
+/* Additions only – same black/red palette. Original design lives in style.css */
+:root{--red:#e50914;--red2:#ff3030;--ease:cubic-bezier(.2,.7,.2,1)}
+:focus-visible{outline:2px solid #ff3838;outline-offset:3px}
+/* scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1100;background:linear-gradient(90deg,#9c0000,#ff3030);box-shadow:0 0 14px rgba(255,48,48,.7)}
+.header.scrolled{background:rgba(7,7,7,.92);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.menu-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+/* hero images */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;mask-image:linear-gradient(to left,#000 5%,transparent 78%);-webkit-mask-image:linear-gradient(to left,#000 5%,transparent 78%);filter:grayscale(.35) contrast(1.05)}
+.hero-photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:22px;border:1px solid rgba(255,255,255,.08)}
+.hero-card-main .card-title{margin-top:22px}
+.hero-badge .badge-dot{animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(255,48,48,0)}}
+.hero h1 span{background:linear-gradient(90deg,#ff3030,#ff8a6b,#ff3030);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite;text-shadow:none}
+@keyframes shine{to{background-position:200% center}}
+/* about image */
+.about-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.1);transition:transform 1.4s var(--ease)}
+.about-image-card:hover .about-img{transform:scale(1.07)}
+/* course images (inside original padded card) */
+.course-img-wrap{position:relative;z-index:2;margin:-27px -27px 22px;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(145deg,#2a0000,#0b0b0b)}
+.course-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.85),transparent 60%)}
+.course-img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.course-card:hover .course-img{transform:scale(1.08)}
+.course-card{min-height:0}
+/* faculty photos */
+.faculty-photo img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(.25);transition:transform .9s var(--ease),filter .5s}
+.faculty-card:hover .faculty-photo img{transform:scale(1.07);filter:none}
+/* avatars */
+.student-avatar{position:relative;overflow:hidden}
+.student-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* gallery images */
+.gallery-item{background:radial-gradient(circle at 70% 20%,rgba(220,0,0,.2),transparent 35%),linear-gradient(145deg,#252525,#090909)}
+.gallery-item>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gallery-item:hover>img{transform:scale(1.1)}
+.gallery-item .gallery-placeholder{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.05) 62%)}
+.gallery-item:hover .gallery-placeholder{transform:none}
+.gallery-item .gallery-placeholder::before{transition:.4s;opacity:0}
+.gallery-item:hover .gallery-placeholder::before{opacity:1;border-color:rgba(255,48,48,.45)}
+/* lightbox photo */
+.lightbox-placeholder{position:relative;justify-content:flex-end;padding:30px}
+.lightbox-placeholder #lightboxImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lightbox-placeholder::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 55%)}
+.lightbox-placeholder span,.lightbox-placeholder h3,.lightbox-placeholder p{position:relative;z-index:2}
+.lightbox-placeholder p{color:#aaa}
+.lb-nav{position:absolute;top:50%;z-index:6;width:42px;height:42px;margin-top:-21px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;transition:.3s}
+.lb-nav:hover{background:#e50914}
+.lb-prev{left:14px}.lb-next{right:14px}
+/* testimonial slider */
+.slider-wrap{position:relative}
+.testimonial-grid{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 14px;scroll-behavior:smooth}
+.testimonial-grid::-webkit-scrollbar{display:none}
+.testimonial-card{flex:0 0 calc((100% - 30px)/3);scroll-snap-align:start}
+@media(max-width:900px){.testimonial-card{flex-basis:calc((100% - 15px)/2)}}
+@media(max-width:600px){.testimonial-card{flex-basis:100%}}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.slider-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;font-size:20px;cursor:pointer;transition:.3s}
+.slider-btn:hover{background:#e50914;border-color:#e50914}
+.slider-dots{display:flex;gap:8px}
+.slider-dots button{width:8px;height:8px;border:0;border-radius:8px;background:#3a3a3a;cursor:pointer;transition:.35s}
+.slider-dots button.active{width:26px;background:#ff3030}
+/* form validation */
+.form-group.invalid input,.form-group.invalid select{border-color:rgba(255,48,48,.8)}
+.field-error{color:#ff7777;font-size:9px}
+.form-message a{text-decoration:underline}
+/* contact extras */
+.btn-wa{background:#20c76a;color:#052b15;box-shadow:0 10px 30px rgba(32,199,106,.2)}
+.btn-wa:hover{background:#2ee07e;transform:translateY(-3px)}
+.map-placeholder iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.55) brightness(.9)}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:50%;color:#aaa;font-size:11px;font-weight:800;transition:.3s}
+.socials a:hover{background:#e50914;border-color:#e50914;color:#fff;transform:translateY(-3px)}
+/* spotlight hover (cursor glow) */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,48,48,.13),transparent 60%);z-index:4}
+.spot:hover::after{opacity:1}
+.course-card.spot::after{z-index:3}
+/* scroll reveal – animation based so card hover transforms keep working */
+.reveal{opacity:0}
+.reveal.visible{opacity:1;animation:revealUp .8s var(--ease) backwards;animation-delay:var(--d,0s)}
+@keyframes revealUp{from{opacity:0;transform:translateY(34px)}}
+.btn-primary,.nav-cta{position:relative;overflow:hidden}
+.btn-primary::after,.nav-cta::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn-primary:hover::after,.nav-cta:hover::after{left:130%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1}}
